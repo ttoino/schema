@@ -1,0 +1,59 @@
+# AGENTS.md
+
+## Project Overview
+
+Collection of personal schemas
+
+**Type**: Cloudflare Worker (static files only)
+**Runtime**: Cloudflare Workers Static Assets
+**Package Manager**: pnpm
+
+## Development Environment
+
+A Nix flake is present for local dev. If using direnv, it loads automatically:
+
+```bash
+direnv allow
+```
+
+Otherwise:
+
+```bash
+nix develop
+```
+
+## Commands
+
+- `pnpm dev`: `wrangler dev` — local dev server
+- `pnpm deploy`: Deploy to Cloudflare Workers
+- `pnpm format`: Prettier check
+- `pnpm format:fix`: Prettier write
+
+## CI Pipeline
+
+GitHub Actions runs formatting checks on PRs/pushes to `main`/`develop`.
+All jobs use the `./.github/actions/setup-project` composite action.
+
+## Architecture Notes
+
+- **Config**: `wrangler.jsonc` configures the static assets directory (`public`)
+- **Static assets**: Place files in `public/`; they are served directly by Cloudflare Workers
+
+## Code Style
+
+**Prettier**: 4-space indentation, double quotes, trailing commas. YAML uses 2-space tabs.
+
+## Important Files
+
+- `wrangler.jsonc`: Worker config and static assets settings
+- `public/`: Static files served by the Worker
+- `.prettierrc`: Prettier formatting config
+- `flake.nix`: Nix development shell
+
+## Dependency Automation
+
+This project uses **Renovate** for dependency updates. Renovate opens a single monthly PR grouping all npm, GitHub Actions, and Nix input updates. Patch and minor devDependencies are auto-merged.
+
+## Deployment
+
+Cloudflare Workers via Wrangler. Run `pnpm deploy` locally, deploy through the Cloudflare dashboard, or add a CI/CD workflow.

@@ -1,0 +1,7 @@
+# Changes here will be overwritten by Copier
+_commit: 3529b4f
+_src_path: https://github.com/ttoino/templates
+description: Collection of personal schemas
+name: schema
+project_type: static-worker
+
